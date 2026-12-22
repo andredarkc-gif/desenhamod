@@ -1,0 +1,8 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="MIT"
+[[mods]]
+modId="desenhamod"
+version="1.0"
+displayName="Desenhe os Blocos"
+description='''Os blocos nao tem textura. Desenhe para poder quebrar.'''
