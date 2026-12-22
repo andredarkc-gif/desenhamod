@@ -1,0 +1,40 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net' }
+        mavenCentral()
+    }
+    dependencies { classpath 'net.minecraftforge.gradle:ForgeGradle:5.1.+' }
+}
+apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'java'
+
+version = '1.0'
+group = 'com.desenhamod'
+archivesBaseName = 'desenhamod'
+sourceCompatibility = targetCompatibility = '1.8'
+
+minecraft {
+    mappings channel: 'snapshot', version: '20210309-1.16.5'
+    runs {
+        client {
+            workingDirectory project.file('run')
+            mods { desenhamod { source sourceSets.main } }
+        }
+    }
+}
+dependencies { minecraft 'net.minecraftforge:forge:1.16.5-36.2.34' }
+
+// Cria as 1024 texturas em branco (uma para cada bloco)
+task gerarSlots {
+    doLast {
+        def dir = file("$buildDir/gerado/assets/desenhamod/textures/block")
+        dir.mkdirs()
+        def img = new java.awt.image.BufferedImage(16, 16, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+        for (x in 0..15) for (y in 0..15)
+            img.setRGB(x, y, (x == 0 || y == 0 || x == 15 || y == 15) ? (int) 0xFF999999L : (int) 0xFFFFFFFFL)
+        for (i in 0..1023) javax.imageio.ImageIO.write(img, 'png', new File(dir, "slot_${i}.png"))
+    }
+}
+sourceSets.main.resources.srcDir "$buildDir/gerado"
+processResources.dependsOn gerarSlots
+jar.finalizedBy 'reobfJar'

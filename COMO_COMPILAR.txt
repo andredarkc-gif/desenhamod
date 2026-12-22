@@ -1,0 +1,10 @@
+OPCAO 1 - pelo GitHub (nao instala nada)
+1. Crie um repositorio e envie o CONTEUDO desta pasta.
+2. Confira se o arquivo .github/workflows/compilar.yml foi junto
+   (se nao, use Add file > Create new file com esse caminho e cole o texto).
+3. Abra a aba Actions, espere ficar verde e baixe o artefato "desenhamod".
+4. Extraia e coloque o .jar na pasta mods (Forge 1.16.5 instalado).
+
+OPCAO 2 - no PC
+Instale JDK 8 e Gradle 7.6.4, abra o terminal nesta pasta e rode: gradle build
+O .jar sai em build/libs.
